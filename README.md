@@ -2,6 +2,15 @@
 
 A modern web application inspired by the Epic Games Store design style, focused on managing and browsing games by their ID numbers.
 
+## ✨ New: Interactive 3D Game Details
+
+Click any game to experience an immersive 3D detail view with:
+- Real-time 3D graphics powered by Three.js
+- Platform-specific animated objects (spheres, boxes, torus)
+- Interactive camera controls (drag to rotate)
+- Beautiful materials with metallic and glossy effects
+- Auto-rotating scenes with floating animations
+
 ## Features
 
 - 🎮 **Browse Game IDs**: View your game collection in a beautiful grid layout
@@ -12,12 +21,15 @@ A modern web application inspired by the Epic Games Store design style, focused 
 - 💾 **Local Storage**: All data persists in your browser's local storage
 - 📱 **Responsive Design**: Fully responsive for desktop and mobile devices
 - 🌙 **Dark Theme**: Gaming-style dark UI with bold typography
+- 🎨 **3D Game Details**: Interactive 3D detail view with animated objects for each game
+- 🌐 **Interactive 3D Scenes**: Platform-specific 3D objects (spheres, boxes, toruses) with auto-rotation
 
 ## Tech Stack
 
 - **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
+- **3D Graphics**: React Three Fiber, Three.js, @react-three/drei
 - **Data Storage**: Browser localStorage
 
 ## Getting Started
@@ -67,7 +79,8 @@ npm start
 │   ├── GameCard.tsx      # Individual game card
 │   ├── GameGrid.tsx      # Grid layout for games
 │   ├── FilterBar.tsx     # Platform filter
-│   └── AddGameModal.tsx  # Modal for adding games
+│   ├── AddGameModal.tsx  # Modal for adding games
+│   └── GameDetailModal.tsx  # 3D detail view modal
 ├── data/                 # Data files
 │   └── games.ts          # Initial game data (12 sample games)
 ├── types/                # TypeScript type definitions
@@ -166,12 +179,18 @@ The code is organized to make extensions straightforward:
 4. **State Management**: The main page uses React hooks; can be upgraded to Context API or Redux if needed
 5. **Storage**: Currently uses localStorage; can be swapped for a backend API
 
+## Documentation
+
+- **[USAGE-GUIDE.md](./USAGE-GUIDE.md)** - Complete user guide
+- **[3D-FEATURES.md](./3D-FEATURES.md)** - Technical 3D documentation
+- **[FEATURES.md](./FEATURES.md)** - Feature breakdown
+
 ## Browser Compatibility
 
-- Chrome/Edge: ✅ Fully supported
-- Firefox: ✅ Fully supported
-- Safari: ✅ Fully supported
-- Mobile browsers: ✅ Fully supported
+- Chrome/Edge: ✅ Fully supported (WebGL for 3D)
+- Firefox: ✅ Fully supported (WebGL for 3D)
+- Safari: ✅ Fully supported (WebGL for 3D)
+- Mobile browsers: ✅ Fully supported (3D with reduced performance)
 
 ## License
 
@@ -181,5 +200,6 @@ This project is open source and available under the MIT License.
 
 - Built with [Next.js](https://nextjs.org/)
 - Styled with [Tailwind CSS](https://tailwindcss.com/)
+- 3D graphics powered by [React Three Fiber](https://docs.pmnd.rs/react-three-fiber) and [Three.js](https://threejs.org/)
 - Sample images from [Unsplash](https://unsplash.com/)
 - Design inspired by Epic Games Store

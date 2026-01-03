@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import GameGrid from '@/components/GameGrid';
 import FilterBar from '@/components/FilterBar';
 import AddGameModal from '@/components/AddGameModal';
+import GameDetailModal from '@/components/GameDetailModal';
 
 export default function Home() {
   // State for games list - use lazy initializer to load from localStorage
@@ -30,6 +31,10 @@ export default function Home() {
   
   // State for Add Game Modal
   const [isModalOpen, setIsModalOpen] = useState(false);
+  
+  // State for Game Detail Modal
+  const [selectedGame, setSelectedGame] = useState<Game | null>(null);
+  const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
 
   // Save games to localStorage whenever games array changes
   useEffect(() => {
@@ -78,6 +83,12 @@ export default function Home() {
     setGames([gameWithId, ...games]);
   };
 
+  // Handle opening game detail modal
+  const handleGameClick = (game: Game) => {
+    setSelectedGame(game);
+    setIsDetailModalOpen(true);
+  };
+
   return (
     <div className="min-h-screen bg-zinc-950">
       {/* Navigation Bar */}
@@ -123,7 +134,7 @@ export default function Home() {
 
         {/* Featured Games Section */}
         {featuredGames.length > 0 && (
-          <GameGrid games={featuredGames} title="Featured Games" />
+          <GameGrid games={featuredGames} title="Featured Games" onGameClick={handleGameClick} />
         )}
 
         {/* All Games Section */}
@@ -131,6 +142,7 @@ export default function Home() {
           <GameGrid
             games={regularGames}
             title={featuredGames.length > 0 ? 'All Games' : 'Browse Games'}
+            onGameClick={handleGameClick}
           />
         )}
 
@@ -166,6 +178,16 @@ export default function Home() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onAddGame={handleAddGame}
+      />
+
+      {/* Game Detail Modal with 3D */}
+      <GameDetailModal
+        game={selectedGame}
+        isOpen={isDetailModalOpen}
+        onClose={() => {
+          setIsDetailModalOpen(false);
+          setSelectedGame(null);
+        }}
       />
     </div>
   );

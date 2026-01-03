@@ -6,10 +6,11 @@ import GameCard from './GameCard';
 interface GameGridProps {
   games: Game[];
   title?: string;
+  onGameClick?: (game: Game) => void;
 }
 
 // Grid layout component for displaying multiple game cards
-export default function GameGrid({ games, title }: GameGridProps) {
+export default function GameGrid({ games, title, onGameClick }: GameGridProps) {
   return (
     <div className="mb-12">
       {/* Section Title */}
@@ -21,7 +22,7 @@ export default function GameGrid({ games, title }: GameGridProps) {
       {games.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {games.map((game) => (
-            <GameCard key={game.id} game={game} />
+            <GameCard key={game.id} game={game} onClick={onGameClick} />
           ))}
         </div>
       ) : (

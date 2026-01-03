@@ -5,10 +5,11 @@ import Image from 'next/image';
 
 interface GameCardProps {
   game: Game;
+  onClick?: (game: Game) => void;
 }
 
 // Individual game card component displaying game information
-export default function GameCard({ game }: GameCardProps) {
+export default function GameCard({ game, onClick }: GameCardProps) {
   // Platform badge color based on platform type
   const getPlatformColor = (platform: string) => {
     switch (platform) {
@@ -24,7 +25,10 @@ export default function GameCard({ game }: GameCardProps) {
   };
 
   return (
-    <div className="group relative bg-zinc-900 rounded-lg overflow-hidden hover:ring-2 hover:ring-blue-500 transition-all duration-300 cursor-pointer">
+    <div 
+      className="group relative bg-zinc-900 rounded-lg overflow-hidden hover:ring-2 hover:ring-blue-500 transition-all duration-300 cursor-pointer"
+      onClick={() => onClick?.(game)}
+    >
       {/* Game Cover Image */}
       <div className="relative aspect-[3/4] overflow-hidden bg-zinc-800">
         <Image
@@ -74,7 +78,13 @@ export default function GameCard({ game }: GameCardProps) {
         </p>
 
         {/* Action Button */}
-        <button className="w-full bg-zinc-800 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded transition">
+        <button 
+          className="w-full bg-zinc-800 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded transition"
+          onClick={(e) => {
+            e.stopPropagation();
+            onClick?.(game);
+          }}
+        >
           View Details
         </button>
       </div>
